@@ -13,7 +13,7 @@ export const LINKS = {
 export type SocialKey = 'github' | 'linkedin' | 'facebook' | 'youtube' | 'instagram';
 
 export interface Pillar { t: string; kind: 'net' | 'code' | 'cloud'; d: string; tags: string[]; img: string }
-export interface Project { n: string; m: string; h: number; d: string; tags: string[]; url?: string; demo?: boolean; img?: string }
+export interface Project { n: string; m: string; h: number; d: string; tags: string[]; url?: string; demo?: boolean; img?: string; video?: string; slug?: string }
 export interface Job { when: string; role: string; co: string; loc: string; now?: boolean; b: string[] }
 export interface Cert { t: string; by: string; tag: string; c: string[] }
 
@@ -28,27 +28,16 @@ export const PILLARS: Pillar[] = [
 
 export const TECH = ['React', 'React Native', 'Next.js', 'Node.js', 'Python', 'Django', 'FastAPI', 'TypeScript', 'PostgreSQL', 'MongoDB', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'TensorFlow', 'LLMs', 'RAG', 'Git', 'REST APIs', 'GraphQL'];
 
+const vid = (f: string) => `${import.meta.env.BASE_URL}images/gen/cover-${f}.mp4`;
+
+// First four are the large tiles; slugs link to /work/<slug> case studies (see cases.ts).
 export const FEATURED: Project[] = [
-  { n: 'PromptForger', img: gen('promptforger'), m: 'PF', h: 205, d: 'Turn client briefs into landing pages and campaign assets with PromptForger. Reuse brand kits, create product ads, publish supported…', tags: ['React Native', 'React', 'Vitest', 'Node', 'Typescript', 'PostgreSQL'], url: 'https://promptforger.in' },
-  { n: 'Swaylo', img: gen('swaylo'), m: 'SW', h: 285, d: "Women's health companion app: cycle and pregnancy tracking, an AI health copilot, personal health records and one-press SOS safety.", tags: ['React Native', 'Expo', 'React', 'Supabase', 'TypeScript', 'AI'], url: 'https://www.swaylo.in' },
-  {
-  n: 'SpotPhysio',
-  img: gen('spotphysio'), m: 'SP',
-  h: 220,
-  d: 'SpotPhysio is a physiotherapy booking platform that connects patients with physiotherapists and clinics, making it easy to discover professionals, book appointments, and manage physiotherapy sessions.',
-  tags: [
-    'React',
-    'React Native',
-    'PostgreSQL',
-    'Docker',
-    'Node',
-    'TypeScript',
-    'Supabase'
-  ],
-  url: 'https://spotphysio.com'
-  },{ n: 'Dis Chem App', img: gen('dischem'), m: 'DC', h: 190, d: 'Dis-Chem Pharmacies is a major South African retail pharmacy chain specializing in health, beauty, wellness, and prescriptions.', tags: ['React Native', 'Node', 'Typescript', 'PostgreSQL', 'Redis', 'AWS'], url: 'https://www.dischem.co.za' },
-  { n: 'Compass Portal - Core42 AI', img: gen('compass'), m: 'C42', h: 160, d: 'Enterprise AI SaaS platform for managing AI models, subscriptions, API usage, and billing. Implemented secure authentication, usage analytics, AP…', tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Docker'], url: 'https://core42.ai' },
-  { n: 'Outdated - Wellness App', img: gen('outdated'), m: 'OD', h: 262, d: 'Outdated.me is an AI-powered emotional wellness and self-growth app designed to help you heal, rebuild confidence, and move forward, one day…', tags: ['Node', 'React Native', 'TypeScript', 'PostgreSQL', 'Docker', 'Kubernetes'], url: 'https://outdated.me' },
+  { n: 'PromptForger', slug: 'promptforger', img: gen('promptforger'), video: vid('promptforger'), m: 'PF', h: 205, d: 'AI launch studio: one client brief becomes strategy, copy, visuals, ads, a landing page and UI code, with publishing and a lead inbox.', tags: ['React', 'React Native', 'TypeScript', 'Node', 'PostgreSQL', 'LLMs'], url: 'https://promptforger.in' },
+  { n: 'Swaylo', slug: 'swaylo', img: gen('swaylo'), video: vid('swaylo'), m: 'SW', h: 300, d: "Women's health companion: cycle and pregnancy tracking, an AI health copilot, lab-report explainer and one-press SOS safety.", tags: ['React Native', 'Expo', 'React', 'Supabase', 'TypeScript', 'AI'], url: 'https://www.swaylo.in' },
+  { n: 'SpotPhysio', slug: 'spotphysio', img: gen('spotphysio'), video: vid('spotphysio'), m: 'SP', h: 175, d: 'Physiotherapy marketplace: find physios nearby, book clinic, home or video sessions, pay securely and follow guided exercise plans.', tags: ['React', 'React Native', 'Node', 'PostgreSQL', 'Supabase', 'Docker'], url: 'https://spotphysio.com' },
+  { n: 'Outdated', slug: 'outdated', img: gen('outdated'), video: vid('outdated'), m: 'OD', h: 330, d: 'AI-powered emotional wellness and self-growth app to help you heal, rebuild confidence, and move forward, one day at a time.', tags: ['React Native', 'TypeScript', 'Node', 'PostgreSQL', 'Docker', 'Kubernetes'] },
+  { n: 'Compass Portal — Core42 AI', slug: 'compass', img: gen('compass'), video: vid('compass'), m: 'C42', h: 260, d: 'Enterprise AI SaaS for managing AI models, Azure Marketplace subscriptions, API usage and billing. I led the backend.', tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Kubernetes'], url: 'https://core42.ai' },
+  { n: 'Dis Chem App', img: gen('dischem'), video: vid('dischem'), m: 'DC', h: 150, d: 'Mobile app for Dis-Chem, a major South African pharmacy chain for health, beauty, wellness and prescriptions.', tags: ['React Native', 'Node', 'TypeScript', 'PostgreSQL', 'Redis', 'AWS'], url: 'https://www.dischem.co.za' },
 ];
 
 export const PROJECTS: Project[] = [
