@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import {
   Github, Linkedin, Facebook, Youtube, Instagram, Mail, MapPin, ExternalLink,
-  ArrowRight, Award, Trophy, Code2, Menu, X, ArrowUp, Copy, PhoneCall, BookOpen, Play,
+  ArrowRight, Award, Trophy, Menu, X, ArrowUp, Copy, PhoneCall, BookOpen, Play,
 } from 'lucide-react';
 import {
   EMAIL, LINKS, PILLARS, TECH, FEATURED, PROJECTS, ACCOMPLISH, JOBS, CERTS,
@@ -11,35 +11,17 @@ import {
 import type { Pillar, Project, SocialKey } from './data';
 import { CASE_BY_SLUG } from './cases';
 import Guide from './Guide';
+import Journey from './Journey';
 import CaseStudy from './CaseStudy';
 import { usePath, linkTo } from './router';
 import './portfolio.css';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PORTRAIT = `${import.meta.env.BASE_URL}images/hero-portrait.jpg`;
 const GEN = `${import.meta.env.BASE_URL}images/gen/`;
-const THREE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
 
 const SOCIAL_ICON: Record<SocialKey, typeof Github> = { github: Github, linkedin: Linkedin, facebook: Facebook, youtube: Youtube, instagram: Instagram };
-
-let threePromise: Promise<any> | null = null;
-function loadThree(): Promise<any> {
-  const w = window as any;
-  if (w.THREE) return Promise.resolve(w.THREE);
-  if (!threePromise) {
-    threePromise = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = THREE_URL;
-      s.async = true;
-      s.onload = () => resolve(w.THREE);
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
-  }
-  return threePromise;
-}
 
 function useFonts() {
   useEffect(() => {
@@ -76,211 +58,6 @@ function copyEmail() {
   } catch {
     fallback();
   }
-}
-
-/* ---------- 3D hero: globe around the portrait + full-width ambient field ---------- */
-const CHIPS = ['React Native', 'AI/ML', 'Python', 'LLMs · RAG', 'Node.js', 'Kubernetes'];
-
-function HeroCore({ onChip }: { onChip: (chip: string) => void }) {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const chipRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  useEffect(() => {
-    let cleanup = () => {};
-    let cancelled = false;
-    loadThree().then((T: any) => {
-      const stage = stageRef.current;
-      if (cancelled || !stage || !T) return;
-      const hero = stage.closest('.hero') as HTMLElement;
-      const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.domElement.className = 'hero-canvas';
-      hero.prepend(renderer.domElement);
-
-      const scene = new T.Scene();
-      const cam = new T.PerspectiveCamera(42, 1, 0.1, 200);
-      cam.position.set(0, 0, 14.6);
-      const root = new T.Group();
-      scene.add(root);
-      const blue = new T.Color('#2f7bff');
-      const ice = new T.Color('#7fd8ff');
-
-      // fibonacci point shell
-      const N = 1400;
-      const pos = new Float32Array(N * 3);
-      const col = new Float32Array(N * 3);
-      for (let i = 0; i < N; i++) {
-        const y = 1 - (i / (N - 1)) * 2;
-        const r = Math.sqrt(1 - y * y);
-        const th = i * 2.39996;
-        const R = 3.05 + Math.random() * 0.08;
-        pos[i * 3] = Math.cos(th) * r * R; pos[i * 3 + 1] = y * R; pos[i * 3 + 2] = Math.sin(th) * r * R;
-        const c = blue.clone().lerp(ice, Math.random());
-        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-      }
-      const pg = new T.BufferGeometry();
-      pg.setAttribute('position', new T.BufferAttribute(pos, 3));
-      pg.setAttribute('color', new T.BufferAttribute(col, 3));
-      const pm = new T.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.9, blending: T.AdditiveBlending, depthWrite: false });
-      root.add(new T.Points(pg, pm));
-
-      // neural nodes + edges
-      const nodes: any[] = [];
-      for (let i = 0; i < 70; i++) {
-        const v = new T.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
-        nodes.push(v.multiplyScalar(3.55 + Math.random() * 0.5));
-      }
-      const ep: number[] = [];
-      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-        if (nodes[i].distanceTo(nodes[j]) < 1.55) ep.push(nodes[i].x, nodes[i].y, nodes[i].z, nodes[j].x, nodes[j].y, nodes[j].z);
-      }
-      const eg = new T.BufferGeometry();
-      eg.setAttribute('position', new T.Float32BufferAttribute(ep, 3));
-      root.add(new T.LineSegments(eg, new T.LineBasicMaterial({ color: ice, transparent: true, opacity: 0.22, blending: T.AdditiveBlending, depthWrite: false })));
-      root.add(new T.Points(new T.BufferGeometry().setFromPoints(nodes), new T.PointsMaterial({ color: '#bfe9ff', size: 0.13, transparent: true, opacity: 0.95, blending: T.AdditiveBlending, depthWrite: false })));
-
-      const ico = new T.LineSegments(new T.WireframeGeometry(new T.IcosahedronGeometry(4.4, 1)), new T.LineBasicMaterial({ color: blue, transparent: true, opacity: 0.12 }));
-      root.add(ico);
-
-      // orbit rings with travelling sparks
-      const rings: any[] = [];
-      ([[4.25, 1.1, 0.3], [4.7, -0.5, 0.9], [5.1, 0.35, -0.6]] as const).forEach(([r, a, b], k) => {
-        const ring = new T.Mesh(new T.TorusGeometry(r, 0.008, 8, 220), new T.MeshBasicMaterial({ color: k === 1 ? ice : blue, transparent: true, opacity: 0.45, blending: T.AdditiveBlending }));
-        ring.rotation.set(a, b, 0);
-        const spark = new T.Mesh(new T.SphereGeometry(0.06, 12, 12), new T.MeshBasicMaterial({ color: '#ffffff' }));
-        ring.add(spark);
-        ring.userData = { spark, r, sp: 0.35 + k * 0.18 };
-        scene.add(ring);
-        rings.push(ring);
-      });
-
-      // full-width ambient field
-      const ambient = new T.Group();
-      scene.add(ambient);
-      const AN = 2600;
-      const ap = new Float32Array(AN * 3);
-      const ac = new Float32Array(AN * 3);
-      for (let i = 0; i < AN; i++) {
-        ap[i * 3] = (Math.random() - 0.5) * 90; ap[i * 3 + 1] = (Math.random() - 0.5) * 44; ap[i * 3 + 2] = -4 - Math.random() * 26;
-        const c = blue.clone().lerp(ice, Math.random() * 0.8);
-        ac[i * 3] = c.r; ac[i * 3 + 1] = c.g; ac[i * 3 + 2] = c.b;
-      }
-      const ag = new T.BufferGeometry();
-      ag.setAttribute('position', new T.BufferAttribute(ap, 3));
-      ag.setAttribute('color', new T.BufferAttribute(ac, 3));
-      ambient.add(new T.Points(ag, new T.PointsMaterial({ size: 0.09, vertexColors: true, transparent: true, opacity: 0.75, blending: T.AdditiveBlending, depthWrite: false })));
-      const cn: any[] = [];
-      for (let i = 0; i < 130; i++) cn.push(new T.Vector3((Math.random() - 0.5) * 70, (Math.random() - 0.5) * 34, -6 - Math.random() * 14));
-      const cl: number[] = [];
-      for (let i = 0; i < cn.length; i++) {
-        let k = 0;
-        for (let j = i + 1; j < cn.length && k < 2; j++) {
-          if (cn[i].distanceTo(cn[j]) < 7) { cl.push(cn[i].x, cn[i].y, cn[i].z, cn[j].x, cn[j].y, cn[j].z); k++; }
-        }
-      }
-      const cg = new T.BufferGeometry();
-      cg.setAttribute('position', new T.Float32BufferAttribute(cl, 3));
-      ambient.add(new T.LineSegments(cg, new T.LineBasicMaterial({ color: blue, transparent: true, opacity: 0.18, blending: T.AdditiveBlending, depthWrite: false })));
-      ambient.add(new T.Points(new T.BufferGeometry().setFromPoints(cn), new T.PointsMaterial({ color: '#9fd9ff', size: 0.16, transparent: true, opacity: 0.8, blending: T.AdditiveBlending, depthWrite: false })));
-      ([[16, 1.25, 0.2, 0.35], [22, 1.4, -0.35, 0.22]] as const).forEach(([r, a, b, o]) => {
-        const arc = new T.Mesh(new T.TorusGeometry(r, 0.015, 6, 320), new T.MeshBasicMaterial({ color: ice, transparent: true, opacity: o, blending: T.AdditiveBlending }));
-        arc.rotation.set(a, b, 0);
-        arc.position.z = -8;
-        ambient.add(arc);
-      });
-
-      const anchors = CHIPS.map((_, i) => {
-        const a = (i / CHIPS.length) * Math.PI * 2;
-        return new T.Vector3(Math.cos(a) * 4.4, Math.sin(a * 2) * 1.3, Math.sin(a) * 4.4);
-      });
-      const chipGroup = new T.Group();
-      scene.add(chipGroup);
-
-      let w = 1, h = 1, sl = 0, st = 0;
-      const resize = () => {
-        const hr = hero.getBoundingClientRect();
-        const sr = stage.getBoundingClientRect();
-        w = hr.width; h = hr.height; sl = sr.left - hr.left; st = sr.top - hr.top;
-        const cx = sl + sr.width / 2;
-        const cy = st + sr.height / 2;
-        renderer.setSize(w, h, false);
-        const tan = Math.tan((21 * Math.PI) / 180);
-        cam.position.z = Math.max(9, (5.4 * h) / (sr.width * tan));
-        cam.aspect = w / h;
-        cam.setViewOffset(w, h, w / 2 - cx, h / 2 - cy, w, h);
-        cam.updateProjectionMatrix();
-      };
-      resize();
-      const ro = new ResizeObserver(resize);
-      ro.observe(stage);
-      ro.observe(hero);
-
-      let mx = 0, my = 0, tx = 0, ty = 0;
-      const onMove = (e: PointerEvent) => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; };
-      window.addEventListener('pointermove', onMove, { passive: true });
-      let visible = true;
-      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
-      io.observe(hero);
-
-      const v = new T.Vector3();
-      const t0 = performance.now();
-      let raf = 0;
-      const frame = (now: number) => {
-        raf = requestAnimationFrame(frame);
-        if (!visible) return;
-        const t = (now - t0) / 1000;
-        mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
-        const spin = REDUCED ? 0 : t * 0.12;
-        root.rotation.y = spin + mx * 0.9; root.rotation.x = my * 0.6 + 0.15;
-        ico.rotation.y = -spin * 0.6; ico.rotation.z = spin * 0.3;
-        pm.size = 0.045 + Math.sin(t * 2) * 0.008;
-        rings.forEach((r) => {
-          r.rotation.z = REDUCED ? 0 : t * r.userData.sp * 0.25;
-          const a = t * r.userData.sp * 2;
-          r.userData.spark.position.set(Math.cos(a) * r.userData.r, Math.sin(a) * r.userData.r, 0);
-        });
-        ambient.rotation.y = mx * 0.12; ambient.rotation.x = my * 0.08;
-        ambient.position.x = REDUCED ? 0 : Math.sin(t * 0.05) * 3;
-        chipGroup.rotation.y = -spin * 0.7 + mx * 0.6; chipGroup.rotation.x = my * 0.4;
-        chipGroup.updateMatrixWorld();
-        anchors.forEach((a, i) => {
-          const el = chipRefs.current[i];
-          if (!el) return;
-          v.copy(a).applyMatrix4(chipGroup.matrixWorld);
-          const depth = v.z;
-          v.project(cam);
-          const sx = (v.x * 0.5 + 0.5) * w - sl;
-          const sy = (-v.y * 0.5 + 0.5) * h - st;
-          const front = depth > -0.5;
-          el.style.transform = `translate(${sx}px,${sy}px) translate(-50%,-50%) scale(${0.8 + ((depth + 4.4) / 8.8) * 0.35})`;
-          el.style.opacity = front ? '1' : '0.28';
-          el.style.zIndex = front ? '4' : '1';
-        });
-        renderer.render(scene, cam);
-      };
-      raf = requestAnimationFrame(frame);
-
-      cleanup = () => {
-        cancelAnimationFrame(raf);
-        ro.disconnect();
-        io.disconnect();
-        window.removeEventListener('pointermove', onMove);
-        renderer.dispose();
-        renderer.domElement.remove();
-      };
-    }).catch(() => { /* 3D is decorative; the page works without it */ });
-    return () => { cancelled = true; cleanup(); };
-  }, []);
-
-  return (
-    <div className="stage" ref={stageRef}>
-      <Portrait />
-      {CHIPS.map((c, i) => (
-        <button type="button" className="chip3d" key={c} aria-label={`Show ${c} projects`} onClick={() => onChip(c)}
-          ref={(el: HTMLButtonElement | null) => { chipRefs.current[i] = el; }}>{c}</button>
-      ))}
-    </div>
-  );
 }
 
 /* ---------- portrait: hover/tap plays an AI clip of Nasbeer turning to smile ---------- */
@@ -356,30 +133,6 @@ function RotatingTagline() {
     <p className="tagline" aria-label={`Shipping ${ROLES.join(', ')}`}>
       <span aria-hidden="true">Shipping <span className="rot">{txt}</span><span className="cursor" /></span>
     </p>
-  );
-}
-
-function greet() {
-  const h = new Date().getHours();
-  return h < 5 ? 'Hey night owl' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-}
-
-/* ---------- AI-generated ambient loop behind the 3D scene ---------- */
-function HeroVideo() {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v || REDUCED) return;
-    // pause off-screen to save battery
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <video className="hero-video" ref={ref} poster={`${GEN}hero-poster.webp`} muted loop playsInline autoPlay={!REDUCED} preload={REDUCED ? 'none' : 'auto'} aria-hidden="true">
-      {!REDUCED && <source src={`${GEN}hero-loop.webm`} type="video/webm" />}
-      {!REDUCED && <source src={`${GEN}hero-loop.mp4`} type="video/mp4" />}
-    </video>
   );
 }
 
@@ -588,7 +341,6 @@ const CATS: Record<string, (p: Project) => boolean> = {
   Web: (p) => p.tags.some((t) => /^react$|next|php|express|fastapi|django/i.test(t)),
   Cloud: (p) => p.tags.some((t) => /docker|kubernetes|aws|azure|firebase/i.test(t)),
 };
-const CHIP_CAT: Record<string, string> = { 'React Native': 'Mobile', 'AI/ML': 'AI', Python: 'AI', 'LLMs · RAG': 'AI', 'Node.js': 'Web', Kubernetes: 'Cloud' };
 
 function PillarCard({ p }: { p: Pillar }) {
   const ref = useTilt<HTMLDivElement>(7);
@@ -733,10 +485,6 @@ export default function Portfolio() {
 
 function Home() {
   const [cat, setCat] = useState('All');
-  const onChip = (chip: string) => {
-    setCat(CHIP_CAT[chip] ?? 'All');
-    document.getElementById('projects')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
-  };
   const shown = PROJECTS.filter(CATS[cat]);
   const half = Math.ceil(TECH.length / 2);
   const rowA = [...TECH, ...TECH];
@@ -745,33 +493,30 @@ function Home() {
 
   return (
       <main>
-        <section className="hero" id="home">
-          <HeroVideo />
-          <div className="wrap">
-            <div className="hero-copy">
-              <span className="status"><span className="dot" />{greet()} 👋 · Open to new projects</span>
-              <FitName />
-              <RotatingTagline />
-              <p className="lede">10+ years of experience in AI/ML, data science, and full-stack application development. Building scalable web and mobile applications using React, React Native, Node.js, and Python. Expert in LLMs, RAG architectures, and cloud-native solutions.</p>
-              <div className="cta">
-                <a className="btn primary" href="#projects">Explore My Work <ArrowRight size={16} /></a>
-                <a className="btn ghost" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Let's book a call")}`}><PhoneCall size={16} /> Book a call</a>
-              </div>
-              <div className="socials">
-                <a className="ico" href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github /></a>
-                <a className="ico" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin /></a>
-                <a className="ico" href="#projects" aria-label="Projects"><Code2 /></a>
-              </div>
+        <Journey hero={(
+          <>
+            <FitName />
+            <RotatingTagline />
+            <p className="lede">Senior Full Stack Engineer &amp; AI specialist. 10+ years turning ideas into web, mobile and AI products — from the first call to launch day.</p>
+            <div className="cta">
+              <a className="btn primary" href="#projects">Explore My Work <ArrowRight size={16} /></a>
+              <a className="btn ghost" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Let's book a call")}`}><PhoneCall size={16} /> Book a call</a>
             </div>
-            <HeroCore onChip={onChip} />
-          </div>
-          <a className="scroll-cue" href="#about"><span>SCROLL</span><i /></a>
-        </section>
+          </>
+        )} />
 
         <section id="about">
           <div className="wrap">
-            <div className="head"><div className="eyebrow">whoami · About me</div><h2 className="h2">Who am <em>I?</em></h2></div>
+            <div className="head"><div className="eyebrow">whoami · About me</div><h2 className="h2">The real <em>me.</em></h2></div>
             <div className="about-grid">
+              <div className="about-me rise">
+                <Portrait />
+                <div className="socials">
+                  <a className="ico" href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github /></a>
+                  <a className="ico" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin /></a>
+                  <a className="ico" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram /></a>
+                </div>
+              </div>
               <p className="about-text rise">I build AI applications and full-stack products end to end — <mark>React and Next</mark> on the front, <mark>Node and Python</mark> on the back, <mark>React Native</mark> for mobile, and the observability to keep it all honest. Ten years of shipping things that hold up when real users show up.</p>
               <div className="stats rise">
                 <div className="stat"><b>10<span>+</span></b><small>Years Experience</small></div>

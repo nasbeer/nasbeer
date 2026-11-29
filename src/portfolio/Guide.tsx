@@ -26,8 +26,7 @@ const DIRECTIONAL: Pose[] = ['point', 'present', 'run'];
 
 interface Step { sel: string; side: Side; pose: Pose; text: string }
 const TOUR: Step[] = [
-  { sel: '.hero-copy', side: 'right', pose: 'present', text: "This is me! Senior Full Stack Engineer & AI specialist — 10+ years shipping web, mobile and AI products. (Psst… hover my photo 😉)" },
-  { sel: '.about-grid', side: 'right', pose: 'laptop', text: 'I build end to end: React & Next on the front, Node & Python on the back, React Native for mobile — plus the monitoring to keep it honest.' },
+  { sel: '.about-grid', side: 'right', pose: 'laptop', text: "That's the real me! (Hover my photo 😉) I build end to end: React & Next on the front, Node & Python on the back, React Native for mobile." },
   { sel: '.pillars', side: 'left', pose: 'think', text: 'My three superpowers: AI/ML & data science, full-stack development, and cloud & DevOps.' },
   { sel: '.feat', side: 'left', pose: 'point', text: 'My featured work! Hover a card to bring it to life, and click it for the full case study — problem, approach and what shipped.' },
   { sel: '.more-work', side: 'right', pose: 'thumbs', text: 'More projects live here. Use the filters to see only AI, Mobile, Web or Cloud work.' },
@@ -53,7 +52,7 @@ const QAS: QA[] = [
   { q: "What's your tech stack?", pose: 'think', a: 'React, Next.js, React Native & Expo, Node.js, Python (FastAPI, Django), PostgreSQL, MongoDB, Supabase, AWS & Azure, Docker & Kubernetes, and LLMs with RAG.' },
   { q: 'Show me your best work', pose: 'point', action: 'work', a: 'Here are my featured projects — click any card for the case study!' },
   { q: 'Where are you based?', pose: 'wave', a: "India 🇮🇳 — and I work remotely with teams worldwide. I spent four years in Dubai leading web and mobile teams." },
-  { q: 'Give me the tour', pose: 'present', action: 'tour', a: '' },
+  { q: 'Tour your work', pose: 'present', action: 'tour', a: '' },
 ];
 
 const store = {
@@ -61,10 +60,6 @@ const store = {
   set(k: string, v: string) { try { window.localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
-function greeting() {
-  const h = new Date().getHours();
-  return h < 5 ? 'Hey night owl' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-}
 
 /* ---------- character renderer ---------- */
 function Sprite({ kind, h }: { kind: keyof typeof SPRITES; h: number }) {
@@ -111,6 +106,19 @@ export default function Guide({ page }: { page: string }) {
   const [vw, setVw] = useState(() => window.innerWidth);
   const [spot, setSpot] = useState<DOMRect | null>(null);
   const sayTimer = useRef<number>(0);
+  // On the home page the scroll story already stars Nasbeer, so the floating guide waits until it ends.
+  const [past, setPast] = useState(page !== 'home');
+  useEffect(() => {
+    if (page !== 'home') return;
+    const on = () => {
+      const story = document.getElementById('home');
+      setPast(!story || story.getBoundingClientRect().bottom < window.innerHeight * 0.6);
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [page]);
+  const armed = page !== 'home' || past;
   const tipsShown = useRef(new Set<string>());
   const modeRef = useRef(mode);
   useEffect(() => { modeRef.current = mode; }, [mode]);
@@ -151,7 +159,7 @@ export default function Guide({ page }: { page: string }) {
     // preload sprites so the first wave/run is smooth
     const pre = window.setTimeout(() => [SPRITES.wave.src, SPRITES.run.src].forEach((s) => { const i = new Image(); i.src = s; }), 600);
     const state = store.get('nx-guide');
-    if (state === 'min') return () => window.clearTimeout(pre);
+    if (state === 'min' || !armed || modeRef.current !== 'off') return () => window.clearTimeout(pre);
     const t = window.setTimeout(() => {
       setSide('right');
       if (page !== 'home') {
@@ -163,13 +171,13 @@ export default function Guide({ page }: { page: string }) {
       setPose('wave');
       setMode(state === 'seen' ? 'say' : 'intro');
       if (state === 'seen') {
-        setMsg(<>Welcome back! 👋 Click me anytime if you have a question.</>);
+        setMsg(<>That's how I work! 👋 Click me anytime if you have a question.</>);
         sayTimer.current = window.setTimeout(() => { if (modeRef.current === 'say') setMode('idle'); }, 5000);
       }
       store.set('nx-guide', 'seen');
-    }, page === 'home' ? 1400 : 900);
+    }, page === 'home' ? 500 : 900);
     return () => { window.clearTimeout(t); window.clearTimeout(pre); };
-  }, [page, say]);
+  }, [page, say, armed]);
 
   /* ----- tour ----- */
   const showStep = useCallback((i: number) => {
@@ -257,7 +265,7 @@ export default function Guide({ page }: { page: string }) {
     return () => { document.removeEventListener('pointerover', over); window.clearTimeout(t); };
   }, [say]);
 
-  if (mode === 'off') return null;
+  if (mode === 'off' || (!armed && mode !== 'min')) return null;
 
   if (mode === 'min') {
     return (
@@ -304,10 +312,10 @@ export default function Guide({ page }: { page: string }) {
 
           {mode === 'intro' && (
             <>
-              <p><b>{greeting()}! I'm Nasbeer</b> 👋<br />Welcome to my portfolio. Want me to show you around?</p>
+              <p><b>That's how I work!</b> 👋<br />Want a quick tour of my projects and experience, or ask me anything?</p>
               <div className="gd-acts">
-                <button type="button" className="gd-btn primary" onClick={startTour}>Take the tour</button>
-                <button type="button" className="gd-btn" onClick={() => say('thumbs', <>Sure! I'll be right here — click me if you have a question.</>, 4500)}>I'll explore myself</button>
+                <button type="button" className="gd-btn primary" onClick={startTour}>Tour my work</button>
+                <button type="button" className="gd-btn" onClick={() => { setAnswer(null); setMode('menu'); setPose('think'); }}>Ask a question</button>
               </div>
             </>
           )}
