@@ -88,6 +88,20 @@ export default function Journey({ hero }: { hero: ReactNode }) {
   const bar = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0); // segment index
   const [ready, setReady] = useState<boolean[]>(() => segs.map(() => false));
+  const primed = useRef<boolean[]>(segs.map(() => false));
+  /** Play a tick then pause; only when that works do we swap the still poster for the video. */
+  const prime = (i: number) => {
+    const v = vids.current[i];
+    if (!v || primed.current[i]) return;
+    const p = v.play();
+    if (!p) return;
+    p.then(() => {
+      v.pause();
+      primed.current[i] = true;
+      const show = () => setReady((r) => { if (r[i]) return r; const n = [...r]; n[i] = true; return n; });
+      if (v.readyState >= 2) show(); else v.addEventListener('loadeddata', show, { once: true });
+    }).catch(() => { /* not allowed yet: keep the poster, retry on the next tap */ });
+  };
 
   // Load clips as blobs (instant seeking), the first segments first.
   useEffect(() => {
@@ -106,16 +120,29 @@ export default function Journey({ hero }: { hero: ReactNode }) {
           urls.push(url);
           const v = vids.current[i];
           if (v) {
+            v.muted = true;
+            v.setAttribute('muted', '');
+            v.setAttribute('playsinline', '');
+            v.setAttribute('webkit-playsinline', '');
             v.src = url;
             v.load();
-            // iOS only paints a frame after a play attempt
-            v.play().then(() => v.pause()).catch(() => {});
+            // iOS/WebKit only paints a frame once the video has really played. If the browser
+            // refuses (Low Power Mode, data saver), keep the still poster instead of a black frame.
+            prime(i);
           }
-          setReady((r) => { const n = [...r]; n[i] = true; return n; });
         } catch { /* keep the poster */ }
       }
     })();
-    return () => { cancelled = true; urls.forEach((u) => URL.revokeObjectURL(u)); };
+    // a tap is a user gesture, which lets WebKit play videos it refused earlier
+    const retry = () => vids.current.forEach((v, i) => { if (v?.src) prime(i); });
+    window.addEventListener('touchend', retry, { passive: true });
+    window.addEventListener('click', retry);
+    return () => {
+      cancelled = true;
+      urls.forEach((u) => URL.revokeObjectURL(u));
+      window.removeEventListener('touchend', retry);
+      window.removeEventListener('click', retry);
+    };
   }, [segs]);
 
   // Scroll → segment + local progress → video time and text state.
@@ -143,7 +170,7 @@ export default function Journey({ hero }: { hero: ReactNode }) {
       // ease video time toward the scroll position
       smooth[idx] += (local - smooth[idx]) * 0.18;
       const v = vids.current[idx];
-      if (v && v.readyState >= 2 && v.duration) {
+      if (v && primed.current[idx] && v.readyState >= 2 && v.duration) {
         const t = Math.min(v.duration - 0.05, smooth[idx] * v.duration);
         if (!v.seeking && Math.abs(v.currentTime - t) > 0.02) v.currentTime = t;
       }
