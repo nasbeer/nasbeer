@@ -69,3 +69,7 @@
   .j-static-scene{align-items:flex-end}
   .j-card.static{margin:0 16px;padding-block:40px}
 }
+
+/* The story fills the first screen edge to edge: no generic section padding,
+   and it slides up under the (transparent, sticky) navbar. */
+section.journey,section.j-static{padding-block:0;margin-top:calc(-1 * var(--nav-h,69px))}
