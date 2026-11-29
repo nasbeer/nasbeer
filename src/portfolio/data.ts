@@ -30,6 +30,7 @@ export const TECH = ['React', 'React Native', 'Next.js', 'Node.js', 'Python', 'D
 
 export const FEATURED: Project[] = [
   { n: 'PromptForger', img: gen('promptforger'), m: 'PF', h: 205, d: 'Turn client briefs into landing pages and campaign assets with PromptForger. Reuse brand kits, create product ads, publish supported…', tags: ['React Native', 'React', 'Vitest', 'Node', 'Typescript', 'PostgreSQL'], url: 'https://promptforger.in' },
+  { n: 'Swaylo', img: gen('swaylo'), m: 'SW', h: 285, d: "Women's health companion app: cycle and pregnancy tracking, an AI health copilot, personal health records and one-press SOS safety.", tags: ['React Native', 'Expo', 'React', 'Supabase', 'TypeScript', 'AI'], url: 'https://www.swaylo.in' },
   {
   n: 'SpotPhysio',
   img: gen('spotphysio'), m: 'SP',

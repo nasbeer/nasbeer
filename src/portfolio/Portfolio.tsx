@@ -702,7 +702,7 @@ export default function Portfolio() {
           <div>
             <div className="logo" style={{ fontSize: 26 }}>NASBEER<b>.</b></div>
             <p>Senior Full Stack Engineer &amp; AI Specialist specializing in AI-powered solutions, modern web development, and intuitive user experiences.</p>
-            <div className="made">Made with <b>♥</b> using React, Three.js &amp; Higgsfield AI</div>
+            <div className="made">Made with <b>♥</b> using React &amp; Three.js</div>
           </div>
           <div><h5>Quick Links</h5><ul>{NAV.map(([id, l]) => <li key={id}><a href={`#${id}`}>{l}</a></li>)}</ul></div>
           <div><h5>Services</h5><ul>{SERVICES.map((s) => <li key={s}><span>{s}</span></li>)}</ul></div>
