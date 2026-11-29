@@ -14,6 +14,7 @@ import './portfolio.css';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PORTRAIT = `${import.meta.env.BASE_URL}images/hero-portrait.jpg`;
+const GEN = `${import.meta.env.BASE_URL}images/gen/`;
 const THREE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
 
@@ -277,6 +278,25 @@ function HeroCore() {
   );
 }
 
+/* ---------- AI-generated ambient loop behind the 3D scene ---------- */
+function HeroVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || REDUCED) return;
+    // pause off-screen to save battery
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video className="hero-video" ref={ref} poster={`${GEN}hero-poster.webp`} muted loop playsInline autoPlay={!REDUCED} preload={REDUCED ? 'none' : 'auto'} aria-hidden="true">
+      {!REDUCED && <source src={`${GEN}hero-loop.webm`} type="video/webm" />}
+      {!REDUCED && <source src={`${GEN}hero-loop.mp4`} type="video/mp4" />}
+    </video>
+  );
+}
+
 /* ---------- name that always fits its column ---------- */
 function FitName() {
   const box = useRef<HTMLHeadingElement>(null);
@@ -411,6 +431,7 @@ function ProjectCard({ p, featured = false }: { p: Project; featured?: boolean }
   return (
     <article className="proj rise" ref={ref} style={{ '--h': p.h } as CSSProperties}>
       <div className="art">
+        {p.img && <img className="art-img" src={p.img} alt="" loading="lazy" decoding="async" />}
         {featured && <span className="badge">★ Featured</span>}
         <span className="mono-mark" aria-hidden="true">{p.m}</span>
       </div>
@@ -434,7 +455,7 @@ function PillarCard({ p }: { p: Pillar }) {
   const ref = useTilt<HTMLDivElement>(7);
   return (
     <div className="pillar rise" ref={ref}>
-      <div className="vis"><PillarVis kind={p.kind} /></div>
+      <div className="vis"><img src={p.img} alt="" loading="lazy" decoding="async" /><PillarVis kind={p.kind} /></div>
       <h3>{p.t}</h3>
       <p>{p.d}</p>
       <Tags tags={p.tags} />
@@ -562,6 +583,7 @@ export default function Portfolio() {
       <Nav />
       <main>
         <section className="hero" id="home">
+          <HeroVideo />
           <div className="wrap">
             <div className="hero-copy">
               <span className="status"><span className="dot" />Open to new projects</span>
@@ -643,6 +665,7 @@ export default function Portfolio() {
         </section>
 
         <section id="contact" className="contact">
+          <div className="contact-bg" aria-hidden="true" style={{ backgroundImage: `url(${GEN}contact-bg.webp)` }} />
           <div className="wrap">
             <div className="head center" style={{ marginBottom: 0 }}>
               <div className="eyebrow">ping nasbeer · Get in touch</div>
@@ -679,7 +702,7 @@ export default function Portfolio() {
           <div>
             <div className="logo" style={{ fontSize: 26 }}>NASBEER<b>.</b></div>
             <p>Senior Full Stack Engineer &amp; AI Specialist specializing in AI-powered solutions, modern web development, and intuitive user experiences.</p>
-            <div className="made">Made with <b>♥</b> using React &amp; Three.js</div>
+            <div className="made">Made with <b>♥</b> using React, Three.js &amp; Higgsfield AI</div>
           </div>
           <div><h5>Quick Links</h5><ul>{NAV.map(([id, l]) => <li key={id}><a href={`#${id}`}>{l}</a></li>)}</ul></div>
           <div><h5>Services</h5><ul>{SERVICES.map((s) => <li key={s}><span>{s}</span></li>)}</ul></div>

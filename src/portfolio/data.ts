@@ -12,24 +12,27 @@ export const LINKS = {
 
 export type SocialKey = 'github' | 'linkedin' | 'facebook' | 'youtube' | 'instagram';
 
-export interface Pillar { t: string; kind: 'net' | 'code' | 'cloud'; d: string; tags: string[] }
-export interface Project { n: string; m: string; h: number; d: string; tags: string[]; url?: string; demo?: boolean }
+export interface Pillar { t: string; kind: 'net' | 'code' | 'cloud'; d: string; tags: string[]; img: string }
+export interface Project { n: string; m: string; h: number; d: string; tags: string[]; url?: string; demo?: boolean; img?: string }
 export interface Job { when: string; role: string; co: string; loc: string; now?: boolean; b: string[] }
 export interface Cert { t: string; by: string; tag: string; c: string[] }
 
+// Artwork under public/images/gen/ was generated with Higgsfield (SOUL V2 images, Wan 2.6 hero loop).
+const gen = (f: string) => `${import.meta.env.BASE_URL}images/gen/${f}.webp`;
+
 export const PILLARS: Pillar[] = [
-  { t: 'AI/ML & Data Science', kind: 'net', d: 'Expert in LLMs, RAG architectures, analytics pipelines, and machine learning workflows. Experience with TensorFlow, predictive analytics, and AI-powered solutions.', tags: ['Python', 'TensorFlow', 'RAG', 'LLMs', 'OpenAI', 'scikit-learn'] },
-  { t: 'Full Stack Development', kind: 'code', d: 'Building scalable web and mobile applications using React, React Native, Node.js, and Python. Strong expertise in microservices and API-driven systems.', tags: ['React', 'React Native', 'Node.js', 'Python', 'Django', 'FastAPI'] },
-  { t: 'Cloud & DevOps', kind: 'cloud', d: 'Cloud computing with AWS and Azure, Docker, Kubernetes, CI/CD pipelines, and monitoring with Prometheus and Grafana. Database design and optimization.', tags: ['AWS', 'Azure', 'Docker', 'Kubernetes', 'PostgreSQL', 'MongoDB'] },
+  { t: 'AI/ML & Data Science', kind: 'net', d: 'Expert in LLMs, RAG architectures, analytics pipelines, and machine learning workflows. Experience with TensorFlow, predictive analytics, and AI-powered solutions.', tags: ['Python', 'TensorFlow', 'RAG', 'LLMs', 'OpenAI', 'scikit-learn'], img: gen('pillar-ai') },
+  { t: 'Full Stack Development', kind: 'code', d: 'Building scalable web and mobile applications using React, React Native, Node.js, and Python. Strong expertise in microservices and API-driven systems.', tags: ['React', 'React Native', 'Node.js', 'Python', 'Django', 'FastAPI'], img: gen('pillar-code') },
+  { t: 'Cloud & DevOps', kind: 'cloud', d: 'Cloud computing with AWS and Azure, Docker, Kubernetes, CI/CD pipelines, and monitoring with Prometheus and Grafana. Database design and optimization.', tags: ['AWS', 'Azure', 'Docker', 'Kubernetes', 'PostgreSQL', 'MongoDB'], img: gen('pillar-cloud') },
 ];
 
 export const TECH = ['React', 'React Native', 'Next.js', 'Node.js', 'Python', 'Django', 'FastAPI', 'TypeScript', 'PostgreSQL', 'MongoDB', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'TensorFlow', 'LLMs', 'RAG', 'Git', 'REST APIs', 'GraphQL'];
 
 export const FEATURED: Project[] = [
-  { n: 'PromptForger', m: 'PF', h: 205, d: 'Turn client briefs into landing pages and campaign assets with PromptForger. Reuse brand kits, create product ads, publish supported…', tags: ['React Native', 'React', 'Vitest', 'Node', 'Typescript', 'PostgreSQL'], url: 'https://promptforger.in' },
+  { n: 'PromptForger', img: gen('promptforger'), m: 'PF', h: 205, d: 'Turn client briefs into landing pages and campaign assets with PromptForger. Reuse brand kits, create product ads, publish supported…', tags: ['React Native', 'React', 'Vitest', 'Node', 'Typescript', 'PostgreSQL'], url: 'https://promptforger.in' },
   {
   n: 'SpotPhysio',
-  m: 'SP',
+  img: gen('spotphysio'), m: 'SP',
   h: 220,
   d: 'SpotPhysio is a physiotherapy booking platform that connects patients with physiotherapists and clinics, making it easy to discover professionals, book appointments, and manage physiotherapy sessions.',
   tags: [
@@ -42,20 +45,20 @@ export const FEATURED: Project[] = [
     'Supabase'
   ],
   url: 'https://spotphysio.com'
-  },{ n: 'Dis Chem App', m: 'DC', h: 190, d: 'Dis-Chem Pharmacies is a major South African retail pharmacy chain specializing in health, beauty, wellness, and prescriptions.', tags: ['React Native', 'Node', 'Typescript', 'PostgreSQL', 'Redis', 'AWS'], url: 'https://www.dischem.co.za' },
-  { n: 'Compass Portal - Core42 AI', m: 'C42', h: 160, d: 'Enterprise AI SaaS platform for managing AI models, subscriptions, API usage, and billing. Implemented secure authentication, usage analytics, AP…', tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Docker'], url: 'https://core42.ai' },
-  { n: 'Outdated - Wellness App', m: 'OD', h: 262, d: 'Outdated.me is an AI-powered emotional wellness and self-growth app designed to help you heal, rebuild confidence, and move forward, one day…', tags: ['Node', 'React Native', 'TypeScript', 'PostgreSQL', 'Docker', 'Kubernetes'], url: 'https://outdated.me' },
+  },{ n: 'Dis Chem App', img: gen('dischem'), m: 'DC', h: 190, d: 'Dis-Chem Pharmacies is a major South African retail pharmacy chain specializing in health, beauty, wellness, and prescriptions.', tags: ['React Native', 'Node', 'Typescript', 'PostgreSQL', 'Redis', 'AWS'], url: 'https://www.dischem.co.za' },
+  { n: 'Compass Portal - Core42 AI', img: gen('compass'), m: 'C42', h: 160, d: 'Enterprise AI SaaS platform for managing AI models, subscriptions, API usage, and billing. Implemented secure authentication, usage analytics, AP…', tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Docker'], url: 'https://core42.ai' },
+  { n: 'Outdated - Wellness App', img: gen('outdated'), m: 'OD', h: 262, d: 'Outdated.me is an AI-powered emotional wellness and self-growth app designed to help you heal, rebuild confidence, and move forward, one day…', tags: ['Node', 'React Native', 'TypeScript', 'PostgreSQL', 'Docker', 'Kubernetes'], url: 'https://outdated.me' },
 ];
 
 export const PROJECTS: Project[] = [
-  { n: 'AI Astraea', m: 'AA', h: 215, d: 'AI-driven platform leveraging Retrieval-Augmented Generation and autonomous agents for intelligent…', tags: ['Python', 'React', 'React Native', 'Next.js'], demo: true },
-  { n: 'Compass AI Chat', m: 'CC', h: 185, d: 'Real-time AI chat interface integrated with Core42 models, supporting secure authentication, streaming…', tags: ['Python', 'React', 'TypeScript', 'Azure'], demo: true },
-  { n: 'Loop360', m: '360', h: 28, d: 'Social intelligence mobile application focused on claims verification and digital trust. Features claims…', tags: ['React Native', 'Next.js', 'NestJS', 'MongoDB'] },
-  { n: 'Jubna Advertising Platform', m: 'JB', h: 22, d: 'Large-scale native advertising and monetization platform with real-time analytics, campaign…', tags: ['React', 'Python', 'Node.js', 'PHP'], demo: true },
-  { n: 'SureView TV', m: 'SV', h: 175, d: 'Digital media and streaming analytics platform providing content performance insights, monetization…', tags: ['React', 'Python', 'Node.js', 'PHP'], demo: true },
-  { n: 'Gulfway Delivery App', m: 'GW', h: 150, d: 'React Native delivery management app with real-time order tracking, driver route optimization using Google…', tags: ['React Native', 'Node.js', 'MongoDB', 'Firebase'] },
-  { n: 'Veterinary Management System', m: 'VM', h: 210, d: 'Complete MEAN Stack veterinary management system including appointment scheduling, medical record…', tags: ['React', 'Node.js', 'MongoDB', 'Express'] },
-  { n: 'Trenchbound', m: 'TB', h: 168, d: 'Gaming application which helps gamers to experience the mariana trench depth and its hidden gems', tags: ['React Native', 'AWS', 'Firebase', 'REST APIs'] },
+  { n: 'AI Astraea', img: gen('astraea'), m: 'AA', h: 215, d: 'AI-driven platform leveraging Retrieval-Augmented Generation and autonomous agents for intelligent…', tags: ['Python', 'React', 'React Native', 'Next.js'], demo: true },
+  { n: 'Compass AI Chat', img: gen('compass-chat'), m: 'CC', h: 185, d: 'Real-time AI chat interface integrated with Core42 models, supporting secure authentication, streaming…', tags: ['Python', 'React', 'TypeScript', 'Azure'], demo: true },
+  { n: 'Loop360', img: gen('loop360'), m: '360', h: 28, d: 'Social intelligence mobile application focused on claims verification and digital trust. Features claims…', tags: ['React Native', 'Next.js', 'NestJS', 'MongoDB'] },
+  { n: 'Jubna Advertising Platform', img: gen('jubna'), m: 'JB', h: 22, d: 'Large-scale native advertising and monetization platform with real-time analytics, campaign…', tags: ['React', 'Python', 'Node.js', 'PHP'], demo: true },
+  { n: 'SureView TV', img: gen('sureview'), m: 'SV', h: 175, d: 'Digital media and streaming analytics platform providing content performance insights, monetization…', tags: ['React', 'Python', 'Node.js', 'PHP'], demo: true },
+  { n: 'Gulfway Delivery App', img: gen('gulfway'), m: 'GW', h: 150, d: 'React Native delivery management app with real-time order tracking, driver route optimization using Google…', tags: ['React Native', 'Node.js', 'MongoDB', 'Firebase'] },
+  { n: 'Veterinary Management System', img: gen('vet'), m: 'VM', h: 210, d: 'Complete MEAN Stack veterinary management system including appointment scheduling, medical record…', tags: ['React', 'Node.js', 'MongoDB', 'Express'] },
+  { n: 'Trenchbound', img: gen('trenchbound'), m: 'TB', h: 168, d: 'Gaming application which helps gamers to experience the mariana trench depth and its hidden gems', tags: ['React Native', 'AWS', 'Firebase', 'REST APIs'] },
 ];
 
 export const ACCOMPLISH = [
