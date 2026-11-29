@@ -73,3 +73,37 @@
 /* The story fills the first screen edge to edge: no generic section padding,
    and it slides up under the (transparent, sticky) navbar. */
 section.journey,section.j-static{padding-block:0;margin-top:calc(-1 * var(--nav-h,69px))}
+
+/* ---------- phones: character in the top half, a compact card below, dot stepper ---------- */
+@media (max-width:760px){
+  .j-layer video,.j-poster,.j-static-scene img{object-position:70% 38%}
+  .j-shade{background:linear-gradient(180deg,rgba(3,7,22,.55),transparent 16%,transparent 40%,rgba(3,7,22,.88) 58%,rgba(3,7,22,.97) 78%)}
+  .j-card{left:16px;right:16px;bottom:calc(68px + env(safe-area-inset-bottom,0px));max-height:56svh;overflow:hidden}
+  .j-card .eyebrow{font-size:11px}
+  .j-title{font-size:clamp(25px,7.6vw,32px);margin-top:8px}
+  .j-body{font-size:14px;line-height:1.5;margin-top:10px}
+  .j-chips{gap:6px;margin-top:12px}
+  .j-chips span{font-size:10.5px;padding:4px 9px}
+  .j-chips span:nth-child(n+5){display:none}
+  .j-work{gap:8px;margin-top:12px}
+  .j-work a{height:52px;padding:8px 10px}
+  .j-work span{font-size:13px}
+  .j-stats{margin-top:12px;gap:8px}
+  .j-stats div{padding:8px 12px}
+  .j-stats b{font-size:22px}
+  .j-cta{margin-top:12px}
+  .j-cta .btn,.j-card.first .cta .btn{padding:10px 16px;font-size:14px}
+
+  /* first card: smaller name block so the waving character stays visible */
+  .j-card.first .name{width:74%;margin-top:8px}
+  .j-card.first .tagline{font-size:17px;margin-top:10px}
+  .j-card.first .lede{font-size:13.5px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .j-card.first .cta{margin-top:14px;gap:8px}
+  .j-hint{display:none}
+
+  /* stepper: dots, with the current step labelled */
+  .j-steps{bottom:calc(16px + env(safe-area-inset-bottom,0px));gap:6px;padding:6px 10px;align-items:center;max-width:none;overflow:visible}
+  .j-steps button{width:9px;height:9px;padding:0;border-radius:50%;font-size:0;background:rgba(207,230,255,.3)}
+  .j-steps button.on{width:auto;height:auto;padding:5px 12px;font-size:12px;background:var(--blue)}
+  .j-steps button i{display:none}
+}
