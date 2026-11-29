@@ -1,0 +1,75 @@
+/* ---------- scroll-driven story ---------- */
+.journey{position:relative}
+.j-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#030716}
+.j-layer{position:absolute;inset:0;opacity:0;transition:opacity .18s linear}
+.j-layer.on{opacity:1}
+.j-layer video,.j-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center}
+.j-poster{z-index:1;transition:opacity .3s}
+.j-shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,7,22,.88) 0%,rgba(3,7,22,.55) 30%,transparent 55%),linear-gradient(180deg,rgba(3,7,22,.55),transparent 18%,transparent 80%,rgba(3,7,22,.8))}
+
+.j-card{position:absolute;z-index:3;left:max(24px,calc((100vw - 1200px) / 2 + 16px));top:50%;translate:0 -46%;width:min(540px,44vw);will-change:opacity,transform}
+.j-card .eyebrow{color:var(--ice)}
+.j-title{font-family:var(--display);font-weight:900;font-stretch:108%;text-transform:uppercase;font-size:clamp(34px,4.6vw,66px);line-height:.95;margin:14px 0 0;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.j-title em{font-style:normal;font-stretch:70%;color:var(--blue);background:linear-gradient(100deg,var(--blue),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+.j-body{color:#c9d4ee;font-size:clamp(15.5px,1.25vw,18px);margin:16px 0 0;max-width:46ch;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.j-card.first .name{margin-top:14px}
+.j-card.first .lede{color:#c9d4ee}
+.j-hint{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ice);padding:8px 14px;border:1px solid rgba(127,216,255,.3);border-radius:999px;background:rgba(3,7,22,.5);animation:j-hint 2s ease-in-out infinite}
+@keyframes j-hint{50%{transform:translateY(5px)}}
+
+.j-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.j-chips span{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid rgba(127,216,255,.35);background:rgba(8,14,32,.7);color:#cfe6ff;backdrop-filter:blur(6px)}
+.j-work{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.j-work a{position:relative;display:flex;align-items:flex-end;height:84px;border-radius:14px;overflow:hidden;border:1px solid hsla(var(--h),90%,65%,.45);padding:10px 12px;transition:transform .25s,border-color .25s}
+.j-work a:hover{transform:translateY(-3px);border-color:hsl(var(--h),90%,65%)}
+.j-work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.j-work a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(3,7,22,.9))}
+.j-work span{position:relative;z-index:1;font-family:var(--display);font-weight:800;font-size:15px}
+.j-stats{display:flex;gap:10px;margin-top:20px}
+.j-stats div{border:1px solid rgba(127,216,255,.3);background:rgba(8,14,32,.7);border-radius:14px;padding:10px 16px}
+.j-stats b{display:block;font-family:var(--display);font-weight:900;font-stretch:70%;font-size:34px;line-height:1;color:#fff}
+.j-stats small{color:var(--muted)}
+.j-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.j-card .cta{margin-top:22px}
+
+.j-steps{position:absolute;z-index:4;left:50%;bottom:22px;translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(3,7,22,.62);border:1px solid rgba(127,216,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.j-steps button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;transition:background .25s,color .25s}
+.j-steps button i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.j-steps button:hover{color:var(--fg)}
+.j-steps button.on{background:var(--blue);color:#fff}
+.j-steps button.on i{color:rgba(255,255,255,.75)}
+.j-bar{position:absolute;z-index:4;left:0;right:0;bottom:0;height:3px;background:rgba(127,216,255,.12)}
+.j-bar div{height:100%;background:linear-gradient(90deg,var(--blue),var(--ice));transform-origin:left;transform:scaleX(0)}
+
+/* reduced motion: stacked stills */
+.j-static{display:grid}
+.j-static-scene{position:relative;min-height:80svh;display:flex;align-items:center}
+.j-static-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center}
+.j-static-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,7,22,.9),rgba(3,7,22,.5) 45%,transparent 70%)}
+.j-card.static{position:relative;z-index:1;top:auto;translate:none;left:auto;margin-left:max(24px,calc((100vw - 1200px) / 2 + 16px));padding-block:60px}
+
+@media (max-width:900px){
+  .j-steps button{padding:7px 9px;font-size:12px}
+  .j-steps button i{display:none}
+}
+@media (max-width:760px){
+  .j-layer video,.j-poster,.j-static-scene img{object-position:72% center}
+  .j-shade{background:linear-gradient(180deg,rgba(3,7,22,.6),transparent 22%,transparent 38%,rgba(3,7,22,.92) 64%,rgba(3,7,22,.97))}
+  .j-card{left:16px;right:16px;width:auto;top:auto;bottom:64px;translate:none}
+  .j-card.first{bottom:64px}
+  .j-title{font-size:clamp(30px,9vw,40px)}
+  .j-body{font-size:15px}
+  .j-chips span{font-size:11.5px;padding:5px 10px}
+  .j-work a{height:64px}
+  .j-stats b{font-size:26px}
+  .j-steps{bottom:14px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+  .j-steps button{padding:6px 8px;font-size:11.5px}
+  .j-static-scene::after{background:linear-gradient(180deg,transparent 30%,rgba(3,7,22,.95) 70%)}
+  .j-static-scene{align-items:flex-end}
+  .j-card.static{margin:0 16px;padding-block:40px}
+}
+
+/* The story fills the first screen edge to edge: no generic section padding,
+   and it slides up under the (transparent, sticky) navbar. */
+section.journey,section.j-static{padding-block:0;margin-top:calc(-1 * var(--nav-h,69px))}
