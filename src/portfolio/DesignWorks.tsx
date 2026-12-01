@@ -33,7 +33,7 @@ const TRY: Record<string, string> = {
   'ev-companion': 'Press and hold the lock, tap the range ring for Charging (drag the limit), or Climate to set the dial and pre-cool.',
   'music-home': 'Change the mood, play a quick pick, then open the player for synced lyrics and the queue.',
   'food-delivery': 'Tap the AI reorder card or a restaurant, filter the menu, and add dishes to watch the cart.',
-  'travel-flights': 'Swap the cities, search flights, pick a date on the fare calendar, change the sort and choose a fare.',
+  'travel-flights': 'Swap the cities, change travellers or cabin, then Find flights: pick a date bar, a departure and a return, a fare, and seats for everyone.',
 };
 
 /** Home-page section: one card per concept. */
