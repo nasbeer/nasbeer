@@ -12,6 +12,7 @@ import type { Pillar, Project, SocialKey } from './data';
 import { CASE_BY_SLUG } from './cases';
 import Guide from './Guide';
 import Journey from './Journey';
+import { DesignSection, DesignPage } from './DesignWorks';
 import CaseStudy from './CaseStudy';
 import { usePath, linkTo } from './router';
 import './portfolio.css';
@@ -463,22 +464,25 @@ export default function Portfolio() {
   useFonts();
   const path = usePath();
   const m = path.match(/^\/work\/([\w-]+)\/?$/);
+  const dm = path.match(/^\/design\/([\w-]+)\/?$/);
   const slug = m?.[1];
+  const design = dm?.[1];
+  const home = !slug && !design;
   // jump to #hash after arriving from another route / on first load
   useEffect(() => {
     const h = window.location.hash.slice(1);
-    if (h && !slug) window.setTimeout(() => document.getElementById(h)?.scrollIntoView(), 50);
-  }, [slug]);
+    if (h && home) window.setTimeout(() => document.getElementById(h)?.scrollIntoView(), 50);
+  }, [home]);
   return (
     <div className="nx">
       <div className="noise" aria-hidden="true" />
       <div className="glow" aria-hidden="true" style={{ background: '#2f7bff', left: '-20vmax', top: '-20vmax' }} />
       <div className="glow" aria-hidden="true" style={{ background: '#1fb5ff', right: '-25vmax', top: '30vh', opacity: 0.12 }} />
-      <Nav home={!slug} />
-      {slug ? <CaseStudy key={slug} slug={slug} /> : <Home />}
-      <Footer home={!slug} />
+      <Nav home={home} />
+      {slug ? <CaseStudy key={slug} slug={slug} /> : design ? <DesignPage key={design} slug={design} /> : <Home />}
+      <Footer home={home} />
       <div className="toast" id="nx-toast" role="status" aria-live="polite" />
-      <Guide page={slug ?? 'home'} />
+      <Guide page={slug ?? (design ? `design:${design}` : 'home')} />
     </div>
   );
 }
@@ -556,6 +560,8 @@ function Home() {
             <div className="more"><a className="btn ghost" href={LINKS.allProjects} target="_blank" rel="noopener noreferrer">View All Projects <ArrowRight size={16} /></a></div>
           </div>
         </section>
+
+        <DesignSection />
 
         <section id="experience">
           <div className="wrap">

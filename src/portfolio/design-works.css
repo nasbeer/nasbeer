@@ -1,0 +1,40 @@
+/* ---------- Design Works: home section ---------- */
+.dw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dw-card{position:relative;display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.dw-card:hover{transform:translateY(-6px);border-color:hsla(var(--h),85%,60%,.6);box-shadow:0 30px 60px -30px hsla(var(--h),85%,55%,.6)}
+.dw-shot{position:relative;height:340px;overflow:hidden;background:radial-gradient(90% 70% at 50% 100%,hsla(var(--h),85%,55%,.45),transparent 70%),linear-gradient(180deg,#0a1020,#070b16)}
+.dw-shot img{position:absolute;left:50%;top:22px;width:72%;transform:translateX(-50%);filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.dw-card:hover .dw-shot img{transform:translateX(-50%) translateY(-14px) rotate(-1.5deg)}
+.dw-txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dw-txt small{font-family:var(--mono);font-size:12px;color:hsl(var(--h),90%,72%)}
+.dw-txt h3{font-family:var(--display);font-weight:800;font-size:19px;margin:0;line-height:1.2}
+.dw-txt p{margin:0;color:var(--muted);font-size:14px}
+.dw-go{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:hsl(var(--h),90%,75%)}
+.dw-note{display:flex;gap:6px;align-items:flex-start;margin:22px 0 0;font-size:12.5px;color:var(--dim)}
+.dw-note svg{flex:none;margin-top:2px}
+@media (max-width:1100px){.dw-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.dw-grid{grid-template-columns:1fr}.dw-shot{height:300px}.dw-shot img{width:62%}}
+
+/* ---------- Design Works: concept page ---------- */
+.dw-page{padding-block:32px 80px}
+.dw-layout{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:start}
+.dw-stage{position:sticky;top:84px;display:flex;justify-content:center;padding:8px;border-radius:40px;background:radial-gradient(70% 60% at 50% 60%,hsla(var(--h),85%,55%,.28),transparent 70%)}
+.dw-notes{padding-top:8px;max-width:620px}
+.dw-notes .eyebrow{color:hsl(var(--h),90%,72%)}
+.dw-title{font-family:var(--display);font-weight:900;font-stretch:105%;text-transform:uppercase;font-size:clamp(34px,4.4vw,60px);line-height:.95;margin:12px 0 0;text-wrap:balance}
+.dw-title em{font-style:normal;font-stretch:72%;color:hsl(var(--h),90%,66%)}
+.dw-problem{font-family:var(--display);font-weight:500;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:#d6def0;margin:18px 0 0}
+.dw-try{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;padding:14px 16px;border-radius:16px;border:1px dashed hsla(var(--h),85%,65%,.5);background:hsla(var(--h),85%,55%,.08);font-size:14.5px}
+.dw-try svg{flex:none;margin-top:2px;color:hsl(var(--h),90%,72%)}
+.dw-notes h2{font-family:var(--display);font-weight:800;font-size:22px;margin:32px 0 14px}
+.dw-moves{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dw-moves li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.dw-moves span{font-family:var(--display);font-weight:900;font-stretch:70%;font-size:28px;line-height:1;color:hsl(var(--h),90%,66%)}
+.dw-moves b{font-size:16px}
+.dw-moves p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.dw-notes .cs-next{margin-top:24px}
+@media (max-width:900px){
+  .dw-layout{grid-template-columns:1fr;gap:28px}
+  .dw-stage{position:relative;top:auto}
+  .dw-notes{max-width:none}
+}

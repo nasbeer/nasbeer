@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { X, MessageCircle } from 'lucide-react';
 import { EMAIL } from './data';
 import { CASE_BY_SLUG } from './cases';
+import { DESIGN_BY_SLUG } from './designs/meta';
 import { navigate } from './router';
 import './guide.css';
 
@@ -39,6 +40,7 @@ const TOUR: Step[] = [
 const SECTION_TIPS: Record<string, [Pose, string]> = {
   about: ['think', "That's my story — and the three things I'm best at. 👇"],
   projects: ['point', 'Hover a featured card to make it move. Click one for the full case study!'],
+  designs: ['present', 'These are my UI/UX concepts — each one is a working prototype you can tap.'],
   experience: ['laptop', '10+ years, 5 companies, a lot of shipping. 🚀'],
   certifications: ['thumbs', "A few badges I've collected along the way."],
   contact: ['wave', 'Say hi! I reply within 24 hours.'],
@@ -163,6 +165,8 @@ export default function Guide({ page }: { page: string }) {
     const t = window.setTimeout(() => {
       setSide('right');
       if (page !== 'home') {
+        const dz = page.startsWith('design:') ? DESIGN_BY_SLUG[page.slice(7)] : undefined;
+        if (dz) { say('present', <>{dz.guide}</>, 8000); return; }
         const c = CASE_BY_SLUG[page];
         if (c) say('present', <>Welcome to the <b>{c.name.split(' —')[0]}</b> case study! Scroll down to see the problem, how I built it and what shipped. 👇</>, 8000);
         else setMode('idle');
