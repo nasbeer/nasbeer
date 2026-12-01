@@ -51,7 +51,7 @@ export default function ProductScreen() {
       </div>
 
       <section className="sh-body">
-        <div className="sh-brand">Aurel · Visit the store</div>
+        <div className="sh-brand mt-6">Aurel · Visit the store</div>
         <h1>Aurel Pebble Portable Bluetooth Speaker</h1>
         <div className="sh-rating">
           <span className="stars">{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={13} fill={i < 4 ? 'currentColor' : 'none'} />)}</span>
@@ -82,7 +82,7 @@ export default function ProductScreen() {
         </div>
 
         <div className="sh-card sh-ai">
-          <div className="head"><Sparkles size={16} /> <b>What buyers say</b><small>from 2,184 reviews</small></div>
+          <div className="head " style={{ marginBottom: '-0.05rem' }}><Sparkles size={16} /> <b>What buyers say</b><small>from 2,184 reviews</small></div>
           <p>Loved for its <mark>warm sound</mark> and <mark>battery life</mark>; a few find it a little heavy to carry.</p>
           <div className="bars">
             {PROS.map(([t, v]) => <div key={t} className="bar pro"><span>{t}</span><i style={{ width: `${v}%` }} /><em>{v}%</em></div>)}
