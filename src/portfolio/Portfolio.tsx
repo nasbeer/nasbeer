@@ -12,6 +12,7 @@ import type { Pillar, Project, SocialKey } from './data';
 import { CASE_BY_SLUG } from './cases';
 import Guide from './Guide';
 import Journey from './Journey';
+import Carousel from './Carousel';
 import { DesignSection, DesignPage } from './DesignWorks';
 import CaseStudy from './CaseStudy';
 import { usePath, linkTo } from './router';
@@ -401,9 +402,9 @@ function Certs() {
           <button key={x} type="button" aria-pressed={f === x} onClick={() => setF(x)}>{x}</button>
         ))}
       </div>
-      <div className="certs">
+      <Carousel label="Certifications" className="cert-car" resetKey={f}>
         {CERTS.map((c) => (
-          <div className={`cert${f === 'All' || c.c.includes(f) ? '' : ' out'}`} key={c.t}>
+          <div className={`car-item cert${f === 'All' || c.c.includes(f) ? '' : ' out'}`} key={c.t}>
             <div className="cert-in">
               <div className="medal"><Award /></div>
               <h4>{c.t}</h4>
@@ -412,7 +413,7 @@ function Certs() {
             </div>
           </div>
         ))}
-      </div>
+      </Carousel>
       <div className="cstats">
         <div className="cstat"><div className="medal" style={{ margin: '0 auto 12px' }}><Trophy /></div><b>11+</b><small>Certifications</small></div>
         <div className="cstat"><div className="medal" style={{ margin: '0 auto 12px' }}><Award /></div><b>6</b><small>Platforms</small></div>
@@ -544,9 +545,9 @@ function Home() {
               <h2 className="h2">What did I <em>build?</em></h2>
               <p className="sub">A collection of enterprise-grade applications, AI-powered platforms, and mobile solutions built with cutting-edge technologies.</p>
             </div>
-            <div className="feat">
-              {FEATURED.map((p, i) => <ProjectCard key={p.n} p={p} featured size={i < 4 ? 'lg' : 'md'} dim={cat !== 'All' && !CATS[cat](p)} />)}
-            </div>
+            <Carousel label="Featured projects" className="feat feat-car">
+              {FEATURED.map((p) => <div className="car-item" key={p.n}><ProjectCard p={p} featured size="lg" dim={cat !== 'All' && !CATS[cat](p)} /></div>)}
+            </Carousel>
             <div className="more-work">
               <div className="mw-head">
                 <h3>More projects</h3>
