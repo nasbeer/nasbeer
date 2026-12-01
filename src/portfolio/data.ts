@@ -107,7 +107,7 @@ export const CERTS: Cert[] = [
 ];
 
 export const FILTERS = ['All', 'Data Science', 'Machine Learning', 'Programming', 'Frontend', 'Full Stack'];
-export const NAV: [string, string][] = [['home', 'Home'], ['about', 'About'], ['projects', 'Projects'], ['experience', 'Experience'], ['contact', 'Contact']];
+export const NAV: [string, string][] = [['home', 'Home'], ['about', 'About'], ['projects', 'Projects'], ['designs', 'Designs'], ['experience', 'Experience'], ['contact', 'Contact']];
 export const SOCIAL: [SocialKey, string, string][] = [
   ['github', 'GitHub', 'View my projects'],
   ['linkedin', 'LinkedIn', "Let's connect professionally"],
