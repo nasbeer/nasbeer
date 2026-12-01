@@ -87,6 +87,12 @@
   
   <!-- Case studies -->
   <url>
+    <loc>https://nasbeer.com/work/caploq</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nasbeer.com/work/promptforger</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
