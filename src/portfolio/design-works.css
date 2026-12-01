@@ -10,8 +10,6 @@
 .dw-txt h3{font-family:var(--display);font-weight:800;font-size:19px;margin:0;line-height:1.2}
 .dw-txt p{margin:0;color:var(--muted);font-size:14px}
 .dw-go{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:hsl(var(--h),90%,75%)}
-.dw-note{display:flex;gap:6px;align-items:flex-start;margin:22px 0 0;font-size:12.5px;color:var(--dim)}
-.dw-note svg{flex:none;margin-top:2px}
 @media (max-width:1100px){.dw-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.dw-grid{grid-template-columns:1fr}.dw-shot{height:300px}.dw-shot img{width:62%}}
 

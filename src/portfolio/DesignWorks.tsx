@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ComponentType, CSSProperties } from 'react';
-import { ArrowLeft, ArrowRight, Hand, Info } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Hand } from 'lucide-react';
 import { DESIGNS, DESIGN_BY_SLUG } from './designs/meta';
 import Phone from './designs/Phone';
 import ProductScreen from './designs/ProductScreen';
@@ -60,7 +60,6 @@ export function DesignSection() {
             </a>
           ))}
         </div>
-        <p className="dw-note"><Info size={13} /> Unofficial concept work, not affiliated with or endorsed by the companies named. Product, place, show and people names are fictional.</p>
       </div>
     </section>
   );
@@ -122,7 +121,6 @@ export function DesignPage({ slug }: { slug: string }) {
           <ol className="dw-moves">
             {d.moves.map(([t, b], k) => <li key={t}><span>{String(k + 1).padStart(2, '0')}</span><div><b>{t}</b><p>{b}</p></div></li>)}
           </ol>
-          <p className="dw-note"><Info size={13} /> Unofficial concept, not affiliated with {d.app}. Names, products and imagery are fictional (imagery generated with Higgsfield).</p>
           <a className="cs-next" href={`/design/${next.slug}`} onClick={linkTo(`/design/${next.slug}`)} style={{ '--h': next.hue } as CSSProperties}>
             <img src={next.cover} alt="" loading="lazy" />
             <span><small>Next concept</small><b>{next.app}: {next.title}</b></span>
