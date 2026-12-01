@@ -9,6 +9,7 @@ export interface DesignWork {
   hue: number;
   dark: boolean;
   cover: string; // screenshot of the concept
+  screens?: string[]; // named screens inside the prototype (switcher on the concept page)
   problem: string;
   moves: [string, string][];
   guide: string;
@@ -84,6 +85,78 @@ export const DESIGNS: DesignWork[] = [
       ['Art-driven theming', 'The page takes its colour from the key art for an immersive, cinematic feel.'],
     ],
     guide: 'My streaming concept: resume-first, with reasons you’ll like the show. Try switching seasons!',
+  },
+  {
+    slug: 'ev-companion',
+    app: 'Tata iRA.ev',
+    title: 'An EV companion, not a remote',
+    kicker: 'Connected car · Home, charging, climate',
+    hue: 165,
+    dark: true,
+    cover: img('cover-ev-companion.webp'),
+    screens: ['Home', 'Charging', 'Climate'],
+    problem: 'Connected-car apps feel like a TV remote: an odometer, a row of buttons and a battery bar. Drivers really want to know "can I make it?", "will it be ready?" and "is it comfortable?".',
+    moves: [
+      ['Range you can read', 'A range ring leads with kilometres, with the charge plan and efficiency right next to it.'],
+      ['Hold to unlock', 'Lock and unlock need a short press-and-hold with a progress ring, so pocket taps never open the car.'],
+      ['Charging that plans itself', 'Set a limit with a slider, charge on the off-peak tariff to be ready by departure, and see nearby chargers with live availability.'],
+      ['Climate as a dial', 'A temperature dial that glows warm or cool, fan level, seat cooling or warming, and a 10-minute pre-cool with a countdown.'],
+    ],
+    guide: 'My EV app concept: a range ring, hold-to-unlock, and climate as a dial. Try the Charging and Climate screens!',
+  },
+  {
+    slug: 'music-home',
+    app: 'YouTube Music',
+    title: 'A feed that fits the moment',
+    kicker: 'Streaming · Home & now playing',
+    hue: 280,
+    dark: true,
+    cover: img('cover-music-home.webp'),
+    screens: ['Home', 'Now playing'],
+    problem: 'Music homes are walls of thumbnails with text baked into the art, and now-playing hides lyrics and the queue behind extra taps.',
+    moves: [
+      ['One clear "play now"', 'A hero card picks a mix for the moment; the mood chips re-plan it instantly.'],
+      ['Readable lists', 'Clean titles and artists next to the art instead of text burned into thumbnails.'],
+      ['The page takes the song’s colour', 'The background tints to the current track, from the mini-player to the full screen.'],
+      ['Lyrics and queue in reach', 'Synced lyrics highlight as the song plays; Up next and Related are one tap away.'],
+    ],
+    guide: 'My music concept: a mood-aware home and a now-playing screen with synced lyrics. Hit play!',
+  },
+  {
+    slug: 'food-delivery',
+    app: 'Swiggy',
+    title: 'Dinner in three taps',
+    kicker: 'Food delivery · Home & restaurant',
+    hue: 22,
+    dark: false,
+    cover: img('cover-food-delivery.webp'),
+    screens: ['Home', 'Restaurant'],
+    problem: 'Food apps open with banners and offers, while what most people want at 8 PM is "the thing I usually order", fast.',
+    moves: [
+      ['Reorder, predicted', 'An AI card suggests last Friday’s order at dinner time, with a one-tap Reorder.'],
+      ['Clean mode switch', 'Food, Instamart and Dineout as one segmented control, with each one’s promise (30 min, 14 min).'],
+      ['Menus that filter', 'Veg only, Bestseller and Spicy filters, clear veg markers, and ADD that turns into a stepper.'],
+      ['A cart that coaches', 'A sticky cart bar shows the total and how much more unlocks free delivery.'],
+    ],
+    guide: 'My food delivery concept: an AI reorder card and a menu with a cart that coaches you to free delivery. Add a few dishes!',
+  },
+  {
+    slug: 'travel-flights',
+    app: 'MakeMyTrip',
+    title: 'Fewer tiles, better fares',
+    kicker: 'Travel · Home & flight results',
+    hue: 228,
+    dark: false,
+    cover: img('cover-travel-flights.webp'),
+    screens: ['Home', 'Flight results'],
+    problem: 'Travel homes show a dozen services and ads before the search, and flight results make you compare prices across dates and fares by hand.',
+    moves: [
+      ['Ask in plain words', 'A single AI search ("a beach weekend under ₹15k for 3") above four core services.'],
+      ['Search card upfront', 'From/To with a swap, dates, travellers and cabin, in one card on the home screen.'],
+      ['Fare calendar', 'Prices for the surrounding days, with the cheapest highlighted, above the results.'],
+      ['Compare, then choose', 'Best, Cheapest, Fastest and Non-stop sorts, tags on each flight, fare options inline and a live total for everyone travelling.'],
+    ],
+    guide: 'My travel concept: one AI search, a fare calendar, and smarter flight results. Try the sorts and fare options!',
   },
 ];
 

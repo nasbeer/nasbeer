@@ -7,21 +7,33 @@ import ProductScreen from './designs/ProductScreen';
 import MailScreen from './designs/MailScreen';
 import PlaceScreen from './designs/PlaceScreen';
 import TitleScreen from './designs/TitleScreen';
+import EvScreen from './designs/EvScreen';
+import MusicScreen from './designs/MusicScreen';
+import FoodScreen from './designs/FoodScreen';
+import TravelScreen from './designs/TravelScreen';
 import { linkTo } from './router';
 import './designs/designs.css';
 import './design-works.css';
 
-const SCREENS: Record<string, ComponentType> = {
+const SCREENS: Record<string, ComponentType<{ start?: number }>> = {
   'shop-product': ProductScreen,
   'mail-inbox': MailScreen,
   'maps-place': PlaceScreen,
   'stream-title': TitleScreen,
+  'ev-companion': EvScreen,
+  'music-home': MusicScreen,
+  'food-delivery': FoodScreen,
+  'travel-flights': TravelScreen,
 };
 const TRY: Record<string, string> = {
   'shop-product': 'Pick a colour, change the quantity, then Add to cart.',
   'mail-inbox': 'Tap the brief chips to filter, star an email, or drag a row to the left.',
   'maps-place': 'Switch travel modes and drag the sheet handle up and down.',
   'stream-title': 'Switch seasons, download an episode, or open "Why you’ll like it".',
+  'ev-companion': 'Press and hold the lock, tap the range ring for Charging (drag the limit), or Climate to set the dial and pre-cool.',
+  'music-home': 'Change the mood, play a quick pick, then open the player for synced lyrics and the queue.',
+  'food-delivery': 'Tap the AI reorder card or a restaurant, filter the menu, and add dishes to watch the cart.',
+  'travel-flights': 'Swap the cities, search flights, pick a date on the fare calendar, change the sort and choose a fare.',
 };
 
 /** Home-page section: one card per concept. */
@@ -42,7 +54,7 @@ export function DesignSection() {
               <div className="dw-txt">
                 <small>{d.app} · concept</small>
                 <h3>{d.title}</h3>
-                <p>{d.problem.split('. ')[0]}.</p>
+                <p>{d.problem.split('. ')[0].replace(/\.$/, '')}.</p>
                 <span className="dw-go">Try the prototype <ArrowRight size={15} /></span>
               </div>
             </a>
@@ -69,6 +81,7 @@ function usePhoneScale() {
 export function DesignPage({ slug }: { slug: string }) {
   const d = DESIGN_BY_SLUG[slug];
   const scale = usePhoneScale();
+  const [screen, setScreen] = useState(0);
   const i = DESIGNS.findIndex((x) => x.slug === slug);
   const next = DESIGNS[(i + 1) % DESIGNS.length];
 
@@ -92,7 +105,12 @@ export function DesignPage({ slug }: { slug: string }) {
     <main className="dw-page" style={{ '--h': d.hue } as CSSProperties}>
       <div className="wrap dw-layout">
         <div className="dw-stage">
-          <Phone dark={d.dark} scale={scale} label={`${d.app} concept prototype`}><Screen /></Phone>
+          <Phone dark={d.dark} scale={scale} label={`${d.app} concept prototype`}><Screen key={screen} start={screen} /></Phone>
+          {d.screens && (
+            <div className="dw-screens" role="group" aria-label="Jump to screen">
+              {d.screens.map((n, k) => <button type="button" key={n} aria-pressed={screen === k} onClick={() => setScreen(k)}>{n}</button>)}
+            </div>
+          )}
         </div>
         <div className="dw-notes">
           <a className="cs-back" href="/#designs" onClick={linkTo('/#designs')}><ArrowLeft size={16} /> All concepts</a>
