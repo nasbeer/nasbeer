@@ -25,7 +25,7 @@ export const DESIGNS: DesignWork[] = [
     kicker: 'E-commerce · Product page',
     hue: 32,
     dark: false,
-    cover: img('cover-shop-product.webp'),
+    cover: img('cover-shop-product.v2.webp'),
     problem: 'Product pages bury the buying decision under long scrolls of specs and thousands of raw reviews. Price, delivery date and "is it any good?" live in three different places.',
     moves: [
       ['Decision above the fold', 'Price with a live deal timer, the exact delivery day and the review verdict all sit in the first screen.'],
@@ -42,7 +42,7 @@ export const DESIGNS: DesignWork[] = [
     kicker: 'Productivity · Email',
     hue: 215,
     dark: false,
-    cover: img('cover-mail-inbox.webp'),
+    cover: img('cover-mail-inbox.v2.webp'),
     problem: 'Every email looks equally urgent. Security alerts sit next to newsletters, and the next action (reply, track, add to calendar) is always one tap too deep.',
     moves: [
       ['Daily AI brief', 'A summary card counts what needs you today; its chips filter the inbox in one tap.'],
@@ -59,7 +59,7 @@ export const DESIGNS: DesignWork[] = [
     kicker: 'Navigation · Place details',
     hue: 145,
     dark: false,
-    cover: img('cover-maps-place.webp'),
+    cover: img('cover-maps-place.v2.webp'),
     problem: 'Place pages answer "what is this place?" but not "should I go now, and how?". Busyness, travel options and accessibility are scattered across tabs.',
     moves: [
       ['Map stays in view', 'A draggable bottom sheet keeps the route visible while you read the details.'],
@@ -76,7 +76,7 @@ export const DESIGNS: DesignWork[] = [
     kicker: 'Streaming · Title details',
     hue: 330,
     dark: true,
-    cover: img('cover-stream-title.webp'),
+    cover: img('cover-stream-title.v2.webp'),
     problem: 'Title pages push the trailer, but most visits are people coming back to keep watching. "Where was I?" and "is this for me?" both take digging.',
     moves: [
       ['Resume-first', 'The main button shows the exact episode and time left, with a progress bar.'],
@@ -93,7 +93,7 @@ export const DESIGNS: DesignWork[] = [
     kicker: 'Connected car · Home, charging, climate',
     hue: 165,
     dark: true,
-    cover: img('cover-ev-companion.webp'),
+    cover: img('cover-ev-companion.v2.webp'),
     screens: ['Home', 'Charging', 'Climate'],
     problem: 'Connected-car apps feel like a TV remote: an odometer, a row of buttons and a battery bar. Drivers really want to know "can I make it?", "will it be ready?" and "is it comfortable?".',
     moves: [
@@ -111,7 +111,7 @@ export const DESIGNS: DesignWork[] = [
     kicker: 'Streaming · Home & now playing',
     hue: 280,
     dark: true,
-    cover: img('cover-music-home.webp'),
+    cover: img('cover-music-home.v2.webp'),
     screens: ['Home', 'Now playing'],
     problem: 'Music homes are walls of thumbnails with text baked into the art, and now-playing hides lyrics and the queue behind extra taps.',
     moves: [
@@ -129,7 +129,7 @@ export const DESIGNS: DesignWork[] = [
     kicker: 'Food delivery · Home & restaurant',
     hue: 22,
     dark: false,
-    cover: img('cover-food-delivery.webp'),
+    cover: img('cover-food-delivery.v2.webp'),
     screens: ['Home', 'Restaurant'],
     problem: 'Food apps open with banners and offers, while what most people want at 8 PM is "the thing I usually order", fast.',
     moves: [
@@ -147,7 +147,7 @@ export const DESIGNS: DesignWork[] = [
     kicker: 'Travel · Home, flights & seats',
     hue: 40,
     dark: false,
-    cover: img('cover-travel-flights.webp'),
+    cover: img('cover-travel-flights.v2.webp'),
     screens: ['Home', 'Flights', 'Seats'],
     problem: 'Travel apps open with a grid of a dozen services and banner ads, then make you compare dates, fares and two separate flights by hand. Booking a round trip for a family takes far too many screens.',
     moves: [

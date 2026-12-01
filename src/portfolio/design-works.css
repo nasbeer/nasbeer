@@ -42,3 +42,7 @@
 .dw-screens{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
 .dw-screens button{border:0;background:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--muted)}
 .dw-screens button[aria-pressed="true"]{background:hsl(var(--h),80%,55%);color:#fff}
+/* clip covers to the phone frame's rounded corners (64px on a 414×868 frame), so a stale or
+   rectangular image can never show square corners */
+.dw-shot img{border-radius:15.4% / 7.35%}
+.dw-notes .cs-next img{object-position:center 12%}
