@@ -270,6 +270,8 @@ export default function Guide({ page }: { page: string }) {
   }, [say]);
 
   if (mode === 'off' || (!armed && mode !== 'min')) return null;
+  // on phones, a concept page's prototype needs the whole width; the floating guide would cover its buttons
+  if (mobile && page.startsWith('design:')) return null;
 
   if (mode === 'min') {
     return (

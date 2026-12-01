@@ -2,7 +2,7 @@
 /* isolate the prototypes from the portfolio's global section spacing */
 .dz-screen :where(section){padding-block:0}
 .dz-phone-wrap{position:relative;flex:none}
-.dz-phone{position:absolute;left:0;top:0;width:414px;height:868px;transform-origin:0 0;border-radius:64px;padding:12px;background:linear-gradient(145deg,#2b2f3a,#0d0f14 60%);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 90px -30px rgba(0,0,0,.9),0 0 0 2px #05070c}
+.dz-phone{position:relative;width:414px;height:868px;border-radius:64px;padding:12px;background:linear-gradient(145deg,#2b2f3a,#0d0f14 60%);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 90px -30px rgba(0,0,0,.9),0 0 0 2px #05070c}
 .dz-screen{position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#fff;color:#111;font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.4;isolation:isolate}
 .dz-screen.dark{background:#07060a;color:#f5f3f7}
 .dz-screen :where(button){font:inherit;color:inherit;cursor:pointer}
@@ -639,3 +639,7 @@
 .tp-cabin .seatrow button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--sun);transform:scale(1.06)}
 /* every trip screen starts on a dark photo or navy header: light status bar */
 .dz-screen:has(.dz-trip) .dz-status{color:#fff}
+/* trip screens fill the phone so the bottom bar always meets the bottom edge, even with few results */
+.dz-trip>.dz-view{min-height:844px;display:flex;flex-direction:column}
+.dz-trip .tp-bar{margin-top:auto}
+.dz-trip .tp-list,.dz-trip .tp-fares{margin-bottom:14px}
